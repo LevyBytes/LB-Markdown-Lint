@@ -1,6 +1,6 @@
 {
   "name": "lb_markdown_lint",
-  "version": "2.0.0",
+  "version": "0.1.0",
   "description": "LevyBytes Markdown Lint: a command line markdown linter with the rule set of markdownlint, written without any package dependency",
   "license": "Apache-2.0",
   "private": true,
