@@ -8,11 +8,11 @@ The latest version is supported.
 
 ## Reporting a vulnerability
 
-Report a vulnerability privately through this repository's [Security tab](https://github.com/LevyBytes/lb_markdown_lint/security/advisories/new) ("Report a vulnerability"). This keeps the report private until a fix is ready.
+Report a vulnerability privately through this repository's [Security tab](https://github.com/LevyBytes/LB-Markdown-Lint/security/advisories/new) ("Report a vulnerability"). This keeps the report private until a fix is ready.
 
 Include what you observed and why it is a security problem, the command and the Markdown or configuration file that reproduce it, the tool's version (`node lb_markdown_lint.mjs --version`), your Node.js version (`node --version`) and your operating system.
 
-Keep working exploits, and files made to trigger a problem, out of public issues; send them only in the private report. A bug with no security risk is welcome as a normal [issue](https://github.com/LevyBytes/lb_markdown_lint/issues/new).
+Keep working exploits, and files made to trigger a problem, out of public issues; send them only in the private report. A bug with no security risk is welcome as a normal [issue](https://github.com/LevyBytes/LB-Markdown-Lint/issues/new).
 
 ## Software design
 
