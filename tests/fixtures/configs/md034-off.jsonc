@@ -1,0 +1,5 @@
+{
+  // JSONC: this comment and the comma after the last entry are both allowed.
+  "default": true,
+  "MD034": false,
+}

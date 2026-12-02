@@ -1,0 +1,6 @@
+# Configuration order fixture
+
+A bare address: https://example.com/order
+
+
+The two blank lines above are for MD012, the address is for MD034, and this paragraph is for MD013 when it is on, since it runs well past eighty characters on one line.

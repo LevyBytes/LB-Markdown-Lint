@@ -1,0 +1,5 @@
+# Partly fixable fixture
+
+### Level skipped
+
+This line ends in three spaces.

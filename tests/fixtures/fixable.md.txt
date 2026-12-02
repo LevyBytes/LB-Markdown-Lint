@@ -1,0 +1,5 @@
+# Fixable fixture
+
+This line ends in three spaces.
+
+The last line has no line ending.

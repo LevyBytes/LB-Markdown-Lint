@@ -1,0 +1,8 @@
+# Clean fixture
+
+One paragraph with nothing for a rule to report.
+
+## Second heading
+
+- one item
+- another item

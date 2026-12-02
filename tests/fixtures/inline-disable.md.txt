@@ -1,0 +1,7 @@
+# Inline comment fixture
+
+<!-- markdownlint-disable MD034 -->
+The address https://example.com/off is not reported.
+<!-- markdownlint-enable MD034 -->
+
+The address https://example.com/on is reported.

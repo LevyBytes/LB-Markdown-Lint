@@ -1,0 +1,4 @@
+{
+  "extends": "../shared/base.json",
+  "MD034": false
+}

@@ -1,0 +1,3 @@
+# Same line fixture
+
+An address https://example.com/same and one space at the end.

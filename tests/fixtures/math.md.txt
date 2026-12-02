@@ -1,0 +1,5 @@
+# Math fixture
+
+$$
+x^2
+$$

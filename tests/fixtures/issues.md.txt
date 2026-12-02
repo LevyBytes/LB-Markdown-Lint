@@ -1,0 +1,13 @@
+# Issues fixture
+
+### Level skipped
+This text sits right under the heading and ends in one space.
+
+
+## Repeated heading
+
+A bare address: https://example.com/page
+
+## Repeated heading
+
+The last line has no line ending.
