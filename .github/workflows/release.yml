@@ -1,0 +1,71 @@
+name: Release
+
+# Run by hand on main (Actions, Release, Run workflow): the checks, then the tool built from main's
+# commit, checked, zipped, attested and attached to a draft release whose tag, v<the version in
+# package.json>, is to mark that commit. No tag is pushed: publishing the draft, the maintainer's
+# action, creates the tag, and with release immutability on, locks it and the release's files.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/checks.yml
+
+  release:
+    name: Build, check and draft the release
+    needs: checks
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+          package-manager-cache: false
+      - name: Build, check and package
+        id: package
+        shell: bash
+        run: |
+          node build.mjs
+          version="$(node -p 'require("./package.json").version')"
+          name="lb_markdown_lint-$version"
+          mkdir dist
+          cp -R build "dist/$name"
+          # the copy that goes in the zip runs, reports this version and lints this repository
+          said="$(node "dist/$name/lb_markdown_lint.mjs" --version)"
+          echo "$said"
+          case "$said" in "lb_markdown_lint $version "*) ;; *) echo "expected version $version"; exit 1 ;; esac
+          node "dist/$name/lb_markdown_lint.mjs" README.md SECURITY.md .github
+          (cd dist && zip -q -r -X "$name.zip" "$name" && sha256sum "$name.zip" > SHA256SUMS.txt)
+          rules="${said#*markdownlint }"
+          rules="${rules%)}"
+          cat > dist/RELEASE_NOTES.md <<EOF
+          LevyBytes Markdown Lint $version, with the rules of markdownlint $rules.
+
+          It needs Node.js 22 or later and nothing from npm. Unzip \`$name.zip\` anywhere and run \`node lb_markdown_lint.mjs\` with the files and folders to check, in its folder or by its full path.
+
+          To check the download, compare its SHA-256 with \`SHA256SUMS.txt\`, or run \`gh attestation verify $name.zip --repo $GITHUB_REPOSITORY\`, which shows it was built by this repository's release workflow from the commit the tag \`v$version\` marks.
+          EOF
+          echo "tag=v$version" >> "$GITHUB_OUTPUT"
+          echo "zip=dist/$name.zip" >> "$GITHUB_OUTPUT"
+      - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: dist/*.zip
+      - name: Draft the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ steps.package.outputs.tag }}
+          ZIP: ${{ steps.package.outputs.zip }}
+        shell: bash
+        run: gh release create "$TAG" "$ZIP" dist/SHA256SUMS.txt --draft --target "$GITHUB_SHA" --title "LevyBytes Markdown Lint $TAG" --notes-file dist/RELEASE_NOTES.md
