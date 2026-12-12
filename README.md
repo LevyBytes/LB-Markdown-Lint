@@ -4,6 +4,14 @@
 
 LevyBytes Markdown Lint checks Markdown files from the command line with the 53 rules of [markdownlint](https://github.com/DavidAnson/markdownlint) 0.42.2, and fixes what those rules can fix. It needs Node.js 22 or later and nothing from npm. The Markdown parser and the configuration reader are written for this tool; the rules and the lint engine are based on markdownlint's code, as [NOTICE](NOTICE) sets out.
 
+## Download
+
+1. Install [Node.js](https://nodejs.org/) 22 or later, if you don't have it.
+2. From the [latest release](https://github.com/LevyBytes/LB-Markdown-Lint/releases/latest), download `lb_markdown_lint-<version>.zip` and unzip it anywhere.
+3. Run the commands below with `lb_markdown_lint.mjs` from the unzipped folder, by its full path when you are in another folder, such as `node C:\Tools\lb_markdown_lint-0.1.0\lb_markdown_lint.mjs README.md`.
+
+To check the download, compare its SHA-256 with the release's `SHA256SUMS.txt`, or run `gh attestation verify lb_markdown_lint-<version>.zip --repo LevyBytes/LB-Markdown-Lint`, which shows it was built by this repository's release workflow.
+
 ## Use
 
 Give it files and folders:
@@ -41,6 +49,8 @@ For each file, the first of these that exists sets the rules:
 2. the nearest `.markdownlint.jsonc`, then `.markdownlint.json`, in the file's folder or a parent folder;
 3. the default: every rule on except MD013 (line length).
 
+One default differs from markdownlint 0.42.2 on purpose: MD033 (inline HTML) allows `<details>` and `<summary>`, because GitHub's documentation makes [collapsed sections](https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/organizing-information-with-collapsed-sections) with them. A configuration that sets `allowed_elements` replaces that default, as in markdownlint.
+
 A configuration file can name others with `extends`, and comments such as `<!-- markdownlint-disable MD033 -->` work inside a document. YAML and JavaScript configurations (`.markdownlint.yaml`, `.markdownlint.yml`, `.markdownlint.cjs` and the `.markdownlint-cli2` files) are not read. Finding one where the nearest file is looked for stops the run with exit status 2.
 
 ## What's inside
@@ -49,7 +59,7 @@ A configuration file can name others with `extends`, and comments such as `<!-- 
 | --- | --- |
 | [lb_markdown_lint.mjs](lb_markdown_lint.mjs) | The command: its options, the folder walk, the configuration lookup, the output and the exit status |
 | [lib/](lib/) | 15 modules: the Markdown parser, the 53 rules in four files with their helpers, the lint engine and its fixes, the configuration and JSONC readers, and the character widths the table rule lines cells up by |
-| [tests/](tests/) | 23 tests and their fixtures |
+| [tests/](tests/) | 24 tests and their fixtures |
 | [build.mjs](build.mjs) | Copies the files the command runs into `build/` |
 
 ## How it was checked

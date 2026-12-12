@@ -577,3 +577,22 @@ test("14. the build: build\\ holds the files the tool runs and nothing else, eac
   assert.equal(done.stdout, `lb_markdown_lint ${own.version} (rule set of markdownlint ${ruleSetVersion})\n`);
 });
 
+
+test("15. MD033 allows <details> and <summary> by default, flags other elements, and an allowed_elements list replaces that default", () => {
+  place("collapsed.md.txt", "t15/collapsed.md");
+  const folder = path.join(scratch, "t15");
+  const byDefault = run([ "collapsed.md" ], folder);
+  assert.deepEqual(byDefault.lines, [
+    "collapsed.md:10:7 MD033/no-inline-html Inline HTML [Element: kbd]",
+    "lb_markdown_lint: 1 files, 1 issues"
+  ]);
+  assert.equal(byDefault.status, 1);
+
+  const withList = run([ "--config", path.join(fixtures, "configs", "md033-allow-kbd.json"), "collapsed.md" ], folder);
+  assert.deepEqual(withList.lines, [
+    "collapsed.md:3:1 MD033/no-inline-html Inline HTML [Element: details]",
+    "collapsed.md:4:1 MD033/no-inline-html Inline HTML [Element: summary]",
+    "lb_markdown_lint: 1 files, 2 issues"
+  ]);
+  assert.equal(withList.status, 1);
+});

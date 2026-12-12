@@ -1,0 +1,10 @@
+# Collapsed section fixture
+
+<details>
+<summary>More detail</summary>
+
+Text shown when the section is open.
+
+</details>
+
+Press <kbd>Ctrl</kbd> to go on.
